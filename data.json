@@ -1,6 +1,6 @@
 {
  "account": "builtby.santhosh",
- "updated": "15 Dec 2026, 17:55 IST",
+ "updated": "15 Dec 2026, 18:16 IST",
  "posts": [
   {
    "id": "doomsday-v1",
@@ -199,6 +199,20 @@
    "size_mb": 23.2
   },
   {
+   "id": "yacht-v1",
+   "hook": "Yacht brochures are dead 🤯",
+   "audience": "Designers/devs + brokers",
+   "planned": "2026-12-18 17:30 IST",
+   "type": "trial",
+   "caption": "Yacht brochures are dead 🤯\n\nClients pick a deck, see it in 3D, then step into the sky lounge, the owner's suite and the open-air dining. 🛥️\n\nComment \"LINK\" 🔗 and I'll share the source code so you can build this for your clients!\n\nLooking for a premium website for your business? DM me \"PROJECT\" 🚀\n\n#luxuryyacht #yachtcharter #webdesign #uidesign #interactivedesign",
+   "comment": "Comment LINK for the source code ⚡",
+   "cover": "covers/yacht-v1.jpg",
+   "preview": "previews/yacht-v1.mp4",
+   "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/yacht-desk-v1.mp4",
+   "video_name": "yacht-desk-v1.mp4",
+   "size_mb": 14.8
+  },
+  {
    "id": "stadium-v4",
    "hook": "POV: you see your exact view / before you buy the ticket 🎟️",
    "audience": "Fans (relatable) + designers",
@@ -213,6 +227,20 @@
    "size_mb": 23.0
   },
   {
+   "id": "yacht-v2",
+   "hook": "The future of yacht charters / is here 🛥️🔥",
+   "audience": "Charter brokers, shipyards, luxury travel",
+   "planned": "2026-12-18 22:30 IST",
+   "type": "trial",
+   "caption": "The future of yacht charters is here 🛥️🔥\n\nClients pick a deck, see it in 3D, then step into the sky lounge, the owner's suite and the open-air dining. 🛥️\n\nComment \"LINK\" 🔗 and I'll share the code so you can build this for your clients!\n\nLooking for a premium website for your business? DM me \"PROJECT\" 🚀\n\n#luxuryyacht #yachtcharter #webdesign #uidesign #interactivedesign",
+   "comment": "Comment LINK & I'll share the code 🛥️",
+   "cover": "covers/yacht-v2.jpg",
+   "preview": "previews/yacht-v2.mp4",
+   "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/yacht-desk-v2.mp4",
+   "video_name": "yacht-desk-v2.mp4",
+   "size_mb": 15.9
+  },
+  {
    "id": "stadium-v5",
    "hook": "Client: make booking fun. / Me: Say less ⚡",
    "audience": "Designers/freelancers + clients",
@@ -225,6 +253,48 @@
    "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/stadium-desk-v5.mp4",
    "video_name": "stadium-desk-v5.mp4",
    "size_mb": 19.9
+  },
+  {
+   "id": "yacht-v3",
+   "hook": "Claude Code just changed / yacht charters forever ✨",
+   "audience": "AI / Claude crowd",
+   "planned": "2026-12-19 20:30 IST",
+   "type": "trial",
+   "caption": "Claude Code just changed yacht charters forever ✨\n\nClients pick a deck, see it in 3D, then step into the sky lounge, the owner's suite and the open-air dining. 🛥️\n\nComment \"LINK\" 🔗 and I'll share the prompt + code to build your own version!\n\nLooking for a premium website for your business? DM me \"PROJECT\" 🚀\n\n#luxuryyacht #yachtcharter #webdesign #uidesign #interactivedesign",
+   "comment": "Comment LINK for the prompt + code ✨",
+   "cover": "covers/yacht-v3.jpg",
+   "preview": "previews/yacht-v3.mp4",
+   "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/yacht-desk-v3.mp4",
+   "video_name": "yacht-desk-v3.mp4",
+   "size_mb": 16.1
+  },
+  {
+   "id": "yacht-v4",
+   "hook": "Client: I want a yacht website. / Me: Say less ⚡",
+   "audience": "Designers/freelancers + clients",
+   "planned": "2026-12-19 22:30 IST",
+   "type": "trial",
+   "caption": "Client: I want a yacht website. Me: Say less ⚡\n\nClients pick a deck, see it in 3D, then step into the sky lounge, the owner's suite and the open-air dining. 🛥️\n\nComment \"LINK\" 🔗 and I'll DM you the full source code!\n\nLooking for a premium website for your business? DM me \"PROJECT\" 🚀\n\n#luxuryyacht #yachtcharter #webdesign #uidesign #interactivedesign",
+   "comment": "Comment LINK & I'll DM you the source code ⚡",
+   "cover": "covers/yacht-v4.jpg",
+   "preview": "previews/yacht-v4.mp4",
+   "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/yacht-desk-v4.mp4",
+   "video_name": "yacht-desk-v4.mp4",
+   "size_mb": 15.8
+  },
+  {
+   "id": "yacht-v5",
+   "hook": "A €320,000 yacht deserves / a website like this 🛥️",
+   "audience": "Yacht owners, brokers, luxury brands",
+   "planned": "2026-12-20 12:30 IST",
+   "type": "trial",
+   "caption": "A €320,000 yacht deserves a website like this 🛥️\n\nClients pick a deck, see it in 3D, then step into the sky lounge, the owner's suite and the open-air dining. 🛥️\n\nComment \"LINK\" 🔗 for the live demo + the source code!\n\nLooking for a premium website for your business? DM me \"PROJECT\" 🚀\n\n#luxuryyacht #yachtcharter #webdesign #uidesign #interactivedesign",
+   "comment": "Comment LINK for the live demo 🔗",
+   "cover": "covers/yacht-v5.jpg",
+   "preview": "previews/yacht-v5.mp4",
+   "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/yacht-desk-v5.mp4",
+   "video_name": "yacht-desk-v5.mp4",
+   "size_mb": 13.9
   }
  ]
 }
