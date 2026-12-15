@@ -13,7 +13,7 @@
 <title>Post desk</title>
 <style>
   /* Post desk (15 Dec 2026): the owner's phone list of reels to post by hand. Built by tools/instagram/build_app.py from instagram/posts.json.
-     Videos are GitHub release files (full quality). "Posted" is remembered on this phone only (localStorage). */
+     Videos: full quality = GitHub release files (download only); the page plays a small copy in previews/. "Posted" is remembered on this phone only (localStorage). */
   :root { --bg:#0b0d0c; --card:#141816; --line:#232a26; --text:#eef2ef; --mute:#8d9891; --acc:#4dff9a; --acc2:#1f6f45; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 -apple-system, "Segoe UI", Roboto, Inter, sans-serif; }
@@ -132,7 +132,8 @@ document.addEventListener("click", e => {
     else if (b.dataset.copy === "comment") copy(p.comment, "Comment");
     else copy(p.caption + "\n\n—— comment to pin ——\n" + p.comment, "Caption + comment"); return; }
   if (b.dataset.play) { const p = DATA.posts[+b.dataset.play], m = b.closest(".media");
-    m.innerHTML = `<video src="${esc(p.video_url)}" poster="${esc(p.cover)}" controls autoplay playsinline></video>`; return; }
+    m.innerHTML = `<video src="${esc(p.preview || p.video_url)}" poster="${esc(p.cover)}" controls autoplay playsinline preload="auto"></video>`;
+    const vd = m.querySelector("video"); vd.play().catch(() => {}); return; }
   if (b.dataset.done) { const id = b.dataset.done; if (posted[id]) delete posted[id]; else posted[id] = new Date().toISOString();
     localStorage.setItem(KEY, JSON.stringify(posted)); toast(posted[id] ? "Marked as posted ✓" : "Moved back"); render(); }
 });
