@@ -1,6 +1,6 @@
 {
  "account": "builtby.santhosh",
- "updated": "15 Dec 2026, 17:29 IST",
+ "updated": "15 Dec 2026, 17:55 IST",
  "posts": [
   {
    "id": "doomsday-v1",
@@ -155,6 +155,76 @@
    "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/dune-desk-v5.mp4",
    "video_name": "dune-desk-v5.mp4",
    "size_mb": 28.2
+  },
+  {
+   "id": "stadium-v1",
+   "hook": "Seat maps are dead 🤯",
+   "audience": "Designers/devs + venues",
+   "planned": "2026-12-17 22:30 IST",
+   "type": "trial",
+   "caption": "Seat maps are dead 🤯\n\nFans pick a stand, pick a block, see the exact view from their seat, then grab a VIP box. Booked in seconds. 🏟️\n\nComment \"LINK\" 🔗 and I'll share the source code so you can build this for your clients!\n\nLooking for a premium website for your business? DM me \"PROJECT\" 🚀\n\n#stadium #ticketing #webdesign #uxdesign #interactivedesign",
+   "comment": "Comment LINK for the source code ⚡",
+   "cover": "covers/stadium-v1.jpg",
+   "preview": "previews/stadium-v1.mp4",
+   "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/stadium-desk-v1.mp4",
+   "video_name": "stadium-desk-v1.mp4",
+   "size_mb": 22.1
+  },
+  {
+   "id": "stadium-v2",
+   "hook": "The future of stadium booking / is here 🏟️🔥",
+   "audience": "Venues, clubs, event organisers",
+   "planned": "2026-12-18 07:30 IST",
+   "type": "trial",
+   "caption": "The future of stadium booking is here 🏟️🔥\n\nFans pick a stand, pick a block, see the exact view from their seat, then grab a VIP box. Booked in seconds. 🏟️\n\nComment \"LINK\" 🔗 and I'll share the code so you can build this for your clients!\n\nLooking for a premium website for your business? DM me \"PROJECT\" 🚀\n\n#stadium #ticketing #webdesign #uxdesign #interactivedesign",
+   "comment": "Comment LINK & I'll share the code 🏟️",
+   "cover": "covers/stadium-v2.jpg",
+   "preview": "previews/stadium-v2.mp4",
+   "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/stadium-desk-v2.mp4",
+   "video_name": "stadium-desk-v2.mp4",
+   "size_mb": 23.4
+  },
+  {
+   "id": "stadium-v3",
+   "hook": "Claude Code just changed / ticket booking forever ✨",
+   "audience": "AI / Claude crowd",
+   "planned": "2026-12-18 12:30 IST",
+   "type": "trial",
+   "caption": "Claude Code just changed ticket booking forever ✨\n\nFans pick a stand, pick a block, see the exact view from their seat, then grab a VIP box. Booked in seconds. 🏟️\n\nComment \"LINK\" 🔗 and I'll share the prompt + code to build your own version!\n\nLooking for a premium website for your business? DM me \"PROJECT\" 🚀\n\n#stadium #ticketing #webdesign #uxdesign #interactivedesign",
+   "comment": "Comment LINK for the prompt + code ✨",
+   "cover": "covers/stadium-v3.jpg",
+   "preview": "previews/stadium-v3.mp4",
+   "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/stadium-desk-v3.mp4",
+   "video_name": "stadium-desk-v3.mp4",
+   "size_mb": 23.2
+  },
+  {
+   "id": "stadium-v4",
+   "hook": "POV: you see your exact view / before you buy the ticket 🎟️",
+   "audience": "Fans (relatable) + designers",
+   "planned": "2026-12-18 19:30 IST",
+   "type": "trial",
+   "caption": "POV: you see your exact view before you buy the ticket 🎟️\n\nFans pick a stand, pick a block, see the exact view from their seat, then grab a VIP box. Booked in seconds. 🏟️\n\nComment \"LINK\" 🔗 and I'll DM you the full source code!\n\nLooking for a premium website for your business? DM me \"PROJECT\" 🚀\n\n#stadium #ticketing #webdesign #uxdesign #interactivedesign",
+   "comment": "Comment LINK & I'll DM you the source code 🎟️",
+   "cover": "covers/stadium-v4.jpg",
+   "preview": "previews/stadium-v4.mp4",
+   "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/stadium-desk-v4.mp4",
+   "video_name": "stadium-desk-v4.mp4",
+   "size_mb": 23.0
+  },
+  {
+   "id": "stadium-v5",
+   "hook": "Client: make booking fun. / Me: Say less ⚡",
+   "audience": "Designers/freelancers + clients",
+   "planned": "2026-12-19 12:30 IST",
+   "type": "trial",
+   "caption": "Client: make booking fun. Me: Say less ⚡\n\nFans pick a stand, pick a block, see the exact view from their seat, then grab a VIP box. Booked in seconds. 🏟️\n\nComment \"LINK\" 🔗 for the live demo + the source code!\n\nLooking for a premium website for your business? DM me \"PROJECT\" 🚀\n\n#stadium #ticketing #webdesign #uxdesign #interactivedesign",
+   "comment": "Comment LINK for the live demo 🔗",
+   "cover": "covers/stadium-v5.jpg",
+   "preview": "previews/stadium-v5.mp4",
+   "video_url": "https://github.com/santhosh2875/postdesk-f7821337/releases/download/reels/stadium-desk-v5.mp4",
+   "video_name": "stadium-desk-v5.mp4",
+   "size_mb": 19.9
   }
  ]
 }
