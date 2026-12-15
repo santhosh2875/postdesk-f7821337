@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="theme-color" content="#0b0d0c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Post desk">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<title>Post desk</title>
+<style>
+  /* Post desk (15 Dec 2026): the owner's phone list of reels to post by hand. Built by tools/instagram/build_app.py from instagram/posts.json.
+     Videos are GitHub release files (full quality). "Posted" is remembered on this phone only (localStorage). */
+  :root { --bg:#0b0d0c; --card:#141816; --line:#232a26; --text:#eef2ef; --mute:#8d9891; --acc:#4dff9a; --acc2:#1f6f45; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.45 -apple-system, "Segoe UI", Roboto, Inter, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; padding: calc(14px + env(safe-area-inset-top)) 18px 12px; background: rgba(11,13,12,.92);
+           backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  h1 { margin: 0; font-size: 22px; letter-spacing: -.01em; }
+  h1 span { color: var(--acc); }
+  .sub { color: var(--mute); font-size: 13px; margin-top: 2px; }
+  .tabs { display: flex; gap: 8px; margin-top: 12px; }
+  .tabs button { flex: 1; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--card); color: var(--mute); font: 600 15px inherit; font-family: inherit; }
+  .tabs button.on { background: var(--acc2); color: #fff; border-color: var(--acc2); }
+  main { padding: 14px 14px calc(40px + env(safe-area-inset-bottom)); max-width: 620px; margin: 0 auto; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; margin-bottom: 18px; }
+  .media { position: relative; background: #000; aspect-ratio: 9/16; max-height: 62vh; width: 100%; }
+  .media img, .media video { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .play { position: absolute; inset: 0; display: grid; place-items: center; border: 0; background: transparent; }
+  .play i { width: 68px; height: 68px; border-radius: 50%; background: rgba(0,0,0,.55); border: 2px solid rgba(255,255,255,.8); display: grid; place-items: center; }
+  .play i::after { content: ""; border-left: 20px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; margin-left: 5px; }
+  .body { padding: 14px 16px 16px; }
+  .when { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .chip { font-size: 12px; font-weight: 600; padding: 4px 9px; border-radius: 999px; background: #1c2320; color: var(--mute); }
+  .chip.trial { background: #3b2f0b; color: #ffd166; }
+  .chip.next { background: var(--acc2); color: #fff; }
+  .hook { font-weight: 700; font-size: 17px; margin: 0 0 4px; }
+  .aud { color: var(--mute); font-size: 13px; margin: 0 0 12px; }
+  .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 50px; padding: 10px; border-radius: 14px; border: 1px solid var(--line);
+         background: #1b211e; color: var(--text); font: 600 15px/1.2 inherit; font-family: inherit; text-decoration: none; text-align: center; }
+  .btn.main { grid-column: 1 / -1; background: var(--acc); color: #04140a; border-color: var(--acc); font-size: 16px; }
+  .btn.ok { background: var(--acc2); border-color: var(--acc2); color: #fff; }
+  details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; }
+  summary { color: var(--mute); font-size: 14px; font-weight: 600; cursor: pointer; }
+  pre { white-space: pre-wrap; word-wrap: break-word; font: 14px/1.5 inherit; font-family: inherit; color: #d7ddd9; background: #0f1311; border-radius: 12px; padding: 12px; margin: 10px 0 0; }
+  ol { margin: 10px 0 0; padding-left: 22px; color: #d7ddd9; font-size: 14px; }
+  ol li { margin: 5px 0; }
+  ol b { color: #fff; }
+  .done { margin-top: 12px; width: 100%; }
+  .card.posted { opacity: .55; }
+  .empty { text-align: center; color: var(--mute); padding: 60px 20px; }
+  .tip { color: var(--mute); font-size: 12.5px; margin-top: 8px; text-align: center; }
+  .toast { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); transform: translate(-50%, 30px); opacity: 0; transition: .25s;
+           background: var(--acc); color: #04140a; font-weight: 700; padding: 12px 20px; border-radius: 999px; z-index: 20; pointer-events: none; }
+  .toast.show { transform: translate(-50%, 0); opacity: 1; }
+</style>
+</head><body>
+<header>
+  <h1>Post <span>desk</span></h1>
+  <div class="sub" id="sub">Loading…</div>
+  <div class="tabs"><button id="tTodo" class="on">To post</button><button id="tDone">Posted</button></div>
+</header>
+<main id="list"></main>
+<div class="toast" id="toast">Copied</div>
+<script>
+const KEY = "postdesk-posted";
+let posted = JSON.parse(localStorage.getItem(KEY) || "{}"), tab = "todo", DATA = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+function toast(t) { const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 1400); }
+async function copy(text, what) {
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) { const ta = document.createElement("textarea"); ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+              document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length); document.execCommand("copy"); ta.remove(); }
+  toast(what + " copied ✓");
+}
+function card(p, i, firstTodo) {
+  const isDone = !!posted[p.id];
+  return `<article class="card ${isDone ? "posted" : ""}" id="c-${esc(p.id)}">
+    <div class="media" data-i="${i}">
+      <img src="${esc(p.cover)}" alt="" loading="lazy">
+      <button class="play" data-play="${i}" aria-label="Play preview"><i></i></button>
+    </div>
+    <div class="body">
+      <div class="when">
+        ${firstTodo ? '<span class="chip next">Next up</span>' : ""}
+        ${p.type === "trial" ? '<span class="chip trial">Trial reel</span>' : '<span class="chip">Normal reel</span>'}
+        <span class="chip">🕒 ${esc(p.planned || "any time")}</span>
+        <span class="chip">${esc(p.size_mb)} MB</span>
+      </div>
+      <p class="hook">${esc(p.hook)}</p>
+      <p class="aud">For: ${esc(p.audience)}</p>
+      <div class="btns">
+        <a class="btn main" href="${esc(p.video_url)}" download="${esc(p.video_name)}">⬇ Download video (full quality)</a>
+        <button class="btn" data-copy="caption" data-i="${i}">📋 Copy caption</button>
+        <button class="btn" data-copy="comment" data-i="${i}">💬 Copy comment</button>
+        <a class="btn" href="${esc(p.cover)}" download="${esc(p.id)}-cover.jpg">🖼 Save cover</a>
+        <button class="btn" data-copy="all" data-i="${i}">📄 Copy both</button>
+      </div>
+      <details><summary>Show caption</summary><pre>${esc(p.caption)}</pre><pre>Comment to pin:\n${esc(p.comment)}</pre></details>
+      <details><summary>How to post this one</summary><ol>
+        <li><b>Download video</b> (button above). iPhone: open it from Downloads → Share → <b>Save Video</b>.</li>
+        <li>Instagram → <b>+</b> → <b>Reel</b> → pick the video.</li>
+        <li>Add a <b>song</b> (low volume works best).</li>
+        <li>Next → paste the <b>caption</b>. Pick the <b>cover</b> (use "Add from camera roll" with the saved cover, or choose a frame).</li>
+        ${p.type === "trial" ? "<li>Turn on <b>Trial</b> (it shows only to non-followers first).</li>" : ""}
+        <li><b>Share</b>. Then comment the copied comment on your reel and <b>pin</b> it.</li>
+        <li>Come back here and tap <b>Mark as posted</b>.</li>
+      </ol></details>
+      <button class="btn ${isDone ? "" : "ok"} done" data-done="${esc(p.id)}">${isDone ? "↩ Move back to To post" : "✓ Mark as posted"}</button>
+    </div>
+  </article>`;
+}
+function render() {
+  const all = DATA.posts, todo = all.filter(p => !posted[p.id]), done = all.filter(p => posted[p.id]);
+  $("#tTodo").textContent = `To post (${todo.length})`; $("#tDone").textContent = `Posted (${done.length})`;
+  $("#tTodo").classList.toggle("on", tab === "todo"); $("#tDone").classList.toggle("on", tab === "done");
+  const show = tab === "todo" ? todo : done;
+  $("#list").innerHTML = show.length ? show.map((p, k) => card(p, all.indexOf(p), tab === "todo" && k === 0)).join("")
+    : `<div class="empty">${tab === "todo" ? "Nothing waiting. 🎉" : "Nothing marked as posted on this phone yet."}</div>`;
+  $("#list").insertAdjacentHTML("beforeend", '<p class="tip">"Posted" is remembered on this phone only.</p>');
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "tTodo" || b.id === "tDone") { tab = b.id === "tTodo" ? "todo" : "done"; render(); scrollTo(0, 0); return; }
+  if (b.dataset.copy) { const p = DATA.posts[+b.dataset.i];
+    if (b.dataset.copy === "caption") copy(p.caption, "Caption");
+    else if (b.dataset.copy === "comment") copy(p.comment, "Comment");
+    else copy(p.caption + "\n\n—— comment to pin ——\n" + p.comment, "Caption + comment"); return; }
+  if (b.dataset.play) { const p = DATA.posts[+b.dataset.play], m = b.closest(".media");
+    m.innerHTML = `<video src="${esc(p.video_url)}" poster="${esc(p.cover)}" controls autoplay playsinline></video>`; return; }
+  if (b.dataset.done) { const id = b.dataset.done; if (posted[id]) delete posted[id]; else posted[id] = new Date().toISOString();
+    localStorage.setItem(KEY, JSON.stringify(posted)); toast(posted[id] ? "Marked as posted ✓" : "Moved back"); render(); }
+});
+fetch("data.json?" + Date.now()).then(r => r.json()).then(d => { DATA = d; $("#sub").textContent = `@${d.account} · updated ${d.updated}`; render(); })
+  .catch(() => { $("#sub").textContent = "Could not load the list. Check your connection."; });
+</script>
+</body></html>
